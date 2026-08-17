@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -39,7 +40,7 @@ func (s *Server) putProfile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	profile.Channel = r.PathValue("channel")
-	if err := s.application.PutProfile(r.Context(), profile); err != nil {
+	if err := s.application.PutProfile(context.Background(), profile); err != nil {
 		writeDomainError(w, err)
 		return
 	}
@@ -53,7 +54,7 @@ func (s *Server) ingest(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	reading.Assay = r.PathValue("assay")
-	saved, err := s.application.Ingest(r.Context(), reading)
+	saved, err := s.application.Ingest(context.Background(), reading)
 	if err != nil {
 		writeDomainError(w, err)
 		return
@@ -72,7 +73,7 @@ func (s *Server) window(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err)
 		return
 	}
-	summary, err := s.application.Summarize(r.Context(), domain.Window{
+	summary, err := s.application.Summarize(context.Background(), domain.Window{
 		Assay:   r.PathValue("assay"),
 		Channel: r.URL.Query().Get("channel"),
 		From:    from,

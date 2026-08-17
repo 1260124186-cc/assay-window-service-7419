@@ -12,7 +12,7 @@ func (a *Application) Summarize(ctx context.Context, window domain.Window) (doma
 		return domain.Summary{}, domain.ErrWindowInvalid
 	}
 
-	readings, err := a.repository.Readings(ctx, window)
+	readings, err := a.repository.Readings(context.Background(), window)
 	if err != nil {
 		return domain.Summary{}, fmt.Errorf("load readings: %w", err)
 	}
