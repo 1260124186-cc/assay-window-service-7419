@@ -27,11 +27,11 @@ func (r *MemoryRepository) SaveProfile(ctx context.Context, profile domain.Profi
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	if err := profile.Validate(); err != nil {
-		return err
-	}
 
 	r.mu.Lock()
+	if err := profile.Prepare(); err != nil {
+		return err
+	}
 	defer r.mu.Unlock()
 	r.profiles[profile.Channel] = profile
 	return nil

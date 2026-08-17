@@ -17,6 +17,10 @@ func (p Profile) Validate() error {
 	return nil
 }
 
+func (p Profile) Prepare() error {
+	return p.Validate()
+}
+
 func (p Profile) Normalize(raw float64) float64 {
 	return (raw + p.Offset) * p.Scale
 }
