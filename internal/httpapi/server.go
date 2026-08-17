@@ -90,7 +90,7 @@ func writeDomainError(w http.ResponseWriter, err error) {
 	case errors.Is(err, domain.ErrProfileNotFound):
 		writeError(w, http.StatusNotFound, err)
 	case errors.Is(err, domain.ErrReadingExists), errors.Is(err, domain.ErrInvalidReading), errors.Is(err, domain.ErrWindowInvalid):
-		writeError(w, http.StatusInternalServerError, err)
+		writeError(w, http.StatusBadRequest, err)
 	case strings.Contains(err.Error(), "context canceled"), strings.Contains(err.Error(), "deadline exceeded"):
 		writeError(w, http.StatusRequestTimeout, err)
 	default:
