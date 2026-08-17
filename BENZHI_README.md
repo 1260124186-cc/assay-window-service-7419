@@ -1,4 +1,4 @@
-# assay-window-service-7419 Docker 交付说明
+# assay-window-service__003 Docker 交付说明
 
 ## 项目概览
 - Assay Window Service is a small HTTP service for laboratory teams that collect
@@ -20,8 +20,8 @@ go run ./cmd/server
 ## Docker 构建
 
 ```bash
-./build_benzhi_docker.sh assay-window-service-7419-benzhi linux/amd64
-docker run --rm -it assay-window-service-7419-benzhi bash
+./build_benzhi_docker.sh assay-window-service__003-benzhi linux/amd64
+docker run --rm -it assay-window-service__003-benzhi bash
 ```
 
 ## 环境

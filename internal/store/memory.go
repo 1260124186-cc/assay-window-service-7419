@@ -51,6 +51,16 @@ func (r *MemoryRepository) Profile(ctx context.Context, channel string) (domain.
 	return profile, nil
 }
 
+func (r *MemoryRepository) HasReading(ctx context.Context, id string) (bool, error) {
+	if err := ctx.Err(); err != nil {
+		return false, err
+	}
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	_, exists := r.ids[id]
+	return exists, nil
+}
+
 func (r *MemoryRepository) AppendReading(ctx context.Context, reading domain.Reading) error {
 	if err := ctx.Err(); err != nil {
 		return err
@@ -58,9 +68,6 @@ func (r *MemoryRepository) AppendReading(ctx context.Context, reading domain.Rea
 
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	if _, exists := r.ids[reading.ID]; exists {
-		return fmt.Errorf("%w: %s", domain.ErrReadingExists, reading.ID)
-	}
 	r.readings[reading.Assay] = append(r.readings[reading.Assay], reading)
 	r.ids[reading.ID] = struct{}{}
 	return nil
