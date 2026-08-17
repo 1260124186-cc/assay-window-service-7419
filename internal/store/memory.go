@@ -66,7 +66,7 @@ func (r *MemoryRepository) AppendReading(ctx context.Context, reading domain.Rea
 	return nil
 }
 
-func (r *MemoryRepository) Readings(ctx context.Context, window domain.Window) ([]domain.Reading, error) {
+func (r *MemoryRepository) Readings(ctx context.Context, window domain.Window, profile domain.Profile) ([]domain.Reading, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
@@ -79,7 +79,7 @@ func (r *MemoryRepository) Readings(ctx context.Context, window domain.Window) (
 		if reading.Channel == window.Channel &&
 			!reading.MeasuredAt.Before(window.From) &&
 			!reading.MeasuredAt.After(window.To) {
-			result = append(result, reading)
+			result = append(result, profile.Recalculate(reading))
 		}
 	}
 	return result, nil

@@ -21,6 +21,11 @@ func (p Profile) Normalize(raw float64) float64 {
 	return (raw + p.Offset) * p.Scale
 }
 
+func (p Profile) Recalculate(reading Reading) Reading {
+	reading.Value = p.Normalize(reading.RawValue)
+	return reading
+}
+
 func (p Profile) Accepts(value float64) bool {
 	return value >= p.Minimum && value <= p.Maximum
 }
