@@ -46,7 +46,7 @@ func (r *MemoryRepository) Profile(ctx context.Context, channel string) (domain.
 	defer r.mu.RUnlock()
 	profile, ok := r.profiles[channel]
 	if !ok {
-		return domain.Profile{}, fmt.Errorf("%w: %s", domain.ErrProfileNotFound, channel)
+		return domain.Profile{}, domain.NewProfileLookupError(channel)
 	}
 	return profile, nil
 }

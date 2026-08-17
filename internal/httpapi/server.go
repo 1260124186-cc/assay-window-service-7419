@@ -88,7 +88,7 @@ func (s *Server) window(w http.ResponseWriter, r *http.Request) {
 func writeDomainError(w http.ResponseWriter, err error) {
 	switch {
 	case errors.Is(err, domain.ErrProfileNotFound):
-		writeError(w, http.StatusNotFound, err)
+		writeError(w, http.StatusInternalServerError, err)
 	case errors.Is(err, domain.ErrReadingExists), errors.Is(err, domain.ErrInvalidReading), errors.Is(err, domain.ErrWindowInvalid):
 		writeError(w, http.StatusBadRequest, err)
 	case strings.Contains(err.Error(), "context canceled"), strings.Contains(err.Error(), "deadline exceeded"):
