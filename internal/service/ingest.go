@@ -8,13 +8,7 @@ import (
 )
 
 func (a *Application) PutProfile(ctx context.Context, profile domain.Profile) error {
-	if err := ctx.Err(); err != nil {
-		return err
-	}
-	if err := a.repository.SaveProfile(ctx, profile); err != nil {
-		return fmt.Errorf("save reference profile: %w", err)
-	}
-	return nil
+	return a.repository.SaveProfile(ctx, profile)
 }
 
 func (a *Application) Ingest(ctx context.Context, reading domain.Reading) (domain.Reading, error) {

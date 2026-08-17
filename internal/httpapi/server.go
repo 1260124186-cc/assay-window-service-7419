@@ -1,7 +1,6 @@
 package httpapi
 
 import (
-	"context"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -40,9 +39,7 @@ func (s *Server) putProfile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	profile.Channel = r.PathValue("channel")
-	ctx, cancel := context.WithTimeout(r.Context(), 3*time.Second)
-	defer cancel()
-	if err := s.application.PutProfile(ctx, profile); err != nil {
+	if err := s.application.PutProfile(r.Context(), profile); err != nil {
 		writeDomainError(w, err)
 		return
 	}
