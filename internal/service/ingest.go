@@ -18,7 +18,7 @@ func (a *Application) Ingest(ctx context.Context, reading domain.Reading) (domai
 
 	profile, err := a.repository.Profile(ctx, reading.Channel)
 	if err != nil {
-		return domain.Reading{}, fmt.Errorf("load profile for %s: %v", reading.Channel, err)
+		return domain.Reading{}, fmt.Errorf("load profile for %s: %w", reading.Channel, err)
 	}
 
 	reading.Value = profile.Normalize(reading.RawValue)
@@ -26,7 +26,7 @@ func (a *Application) Ingest(ctx context.Context, reading domain.Reading) (domai
 		return domain.Reading{}, fmt.Errorf("%w: normalized value %.3f is outside profile bounds", domain.ErrInvalidReading, reading.Value)
 	}
 	if err := a.repository.AppendReading(ctx, reading); err != nil {
-		return domain.Reading{}, fmt.Errorf("append reading: %v", err)
+		return domain.Reading{}, fmt.Errorf("append reading: %w", err)
 	}
 	return reading, nil
 }
