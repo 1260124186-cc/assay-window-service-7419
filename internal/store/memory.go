@@ -24,6 +24,9 @@ func NewMemoryRepository() *MemoryRepository {
 }
 
 func (r *MemoryRepository) SaveProfile(ctx context.Context, profile domain.Profile) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
 	if err := profile.Validate(); err != nil {
 		return err
 	}
@@ -35,6 +38,10 @@ func (r *MemoryRepository) SaveProfile(ctx context.Context, profile domain.Profi
 }
 
 func (r *MemoryRepository) Profile(ctx context.Context, channel string) (domain.Profile, error) {
+	if err := ctx.Err(); err != nil {
+		return domain.Profile{}, err
+	}
+
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	profile, ok := r.profiles[channel]
@@ -45,6 +52,10 @@ func (r *MemoryRepository) Profile(ctx context.Context, channel string) (domain.
 }
 
 func (r *MemoryRepository) AppendReading(ctx context.Context, reading domain.Reading) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if _, exists := r.ids[reading.ID]; exists {
@@ -56,6 +67,10 @@ func (r *MemoryRepository) AppendReading(ctx context.Context, reading domain.Rea
 }
 
 func (r *MemoryRepository) Readings(ctx context.Context, window domain.Window) ([]domain.Reading, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	all := r.readings[window.Assay]
